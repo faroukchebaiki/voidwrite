@@ -4,13 +4,15 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
-  Facebook,
-  Twitter,
-  Linkedin,
   MessageCircle,
   LinkIcon,
   Check,
 } from "lucide-react";
+import {
+  FacebookIcon,
+  TwitterIcon,
+  LinkedinIcon,
+} from "@/components/icons/SocialIcons";
 import { cn } from "@/lib/utils";
 
 export function PostShareBar({ url, title, className }: { url: string; title: string; className?: string }) {
@@ -27,17 +29,17 @@ export function PostShareBar({ url, title, className }: { url: string; title: st
     {
       label: "Facebook",
       href: `https://www.facebook.com/sharer/sharer.php?u=${encoded.url}`,
-      icon: Facebook,
+      icon: FacebookIcon,
     },
     {
       label: "Twitter",
       href: `https://twitter.com/intent/tweet?url=${encoded.url}&text=${encoded.text}`,
-      icon: Twitter,
+      icon: TwitterIcon,
     },
     {
       label: "LinkedIn",
       href: `https://www.linkedin.com/shareArticle?mini=true&url=${encoded.url}&title=${encoded.text}`,
-      icon: Linkedin,
+      icon: LinkedinIcon,
     },
     {
       label: "WhatsApp",

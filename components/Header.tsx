@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState, type ComponentType, type SVGProps } from 'react';
 import { useTheme } from 'next-themes';
-import { Facebook, Instagram, Moon, Sun, Twitter, Youtube, Search, X, Menu, Home } from 'lucide-react';
+import { Moon, Sun, Search, X, Menu, Home } from 'lucide-react';
+import { FacebookIcon, InstagramIcon, TwitterIcon, YoutubeIcon } from '@/components/icons/SocialIcons';
 import { siteConfig } from '@/site';
 
 import { buttonVariants, Button } from '@/components/ui/button';
@@ -40,11 +41,11 @@ const PinterestIcon = ({ className, ...props }: SVGProps<SVGSVGElement>) => (
 );
 
 const SOCIAL_LINKS: SocialLink[] = [
-  siteConfig.social.facebook ? { href: siteConfig.social.facebook, label: 'Facebook', icon: Facebook } : null,
-  siteConfig.social.instagram ? { href: siteConfig.social.instagram, label: 'Instagram', icon: Instagram } : null,
+  siteConfig.social.facebook ? { href: siteConfig.social.facebook, label: 'Facebook', icon: FacebookIcon } : null,
+  siteConfig.social.instagram ? { href: siteConfig.social.instagram, label: 'Instagram', icon: InstagramIcon } : null,
   siteConfig.social.pinterest ? { href: siteConfig.social.pinterest, label: 'Pinterest', icon: PinterestIcon } : null,
-  siteConfig.social.youtube ? { href: siteConfig.social.youtube, label: 'YouTube', icon: Youtube } : null,
-  siteConfig.social.twitter ? { href: siteConfig.social.twitter, label: 'X', icon: Twitter } : null,
+  siteConfig.social.youtube ? { href: siteConfig.social.youtube, label: 'YouTube', icon: YoutubeIcon } : null,
+  siteConfig.social.twitter ? { href: siteConfig.social.twitter, label: 'X', icon: TwitterIcon } : null,
 ].filter(Boolean) as SocialLink[];
 
 export default function Header({ siteTitle, tags, initialMode }: HeaderProps) {

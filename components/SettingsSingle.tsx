@@ -49,6 +49,19 @@ export default function SettingsSingle({ account, passkeys }: { account?: { id?:
 
   const avatarKey = account?.id ? `profile_avatar_url_${account.id}` : null;
 
+  const resetPasskeyDialog = () => {
+    setPasswordInput('');
+    setPasswordStatus('idle');
+    setPasswordError(null);
+    setRegisterPhase('password');
+    setWebauthnError(null);
+    setPasskeyNameInput('');
+    setActiveCredentialId(null);
+    setDeleteProcessing(false);
+    setShowRegisterPassword(false);
+    setShowDeletePassword(false);
+  };
+
   useEffect(() => {
     let mounted = true;
     (async () => {
@@ -265,19 +278,6 @@ const persistPasskeyLabel = async (credentialId: string, label?: string) => {
     // ignore network/permission errors; labels remain stored locally
   }
 };
-
-  const resetPasskeyDialog = () => {
-    setPasswordInput('');
-    setPasswordStatus('idle');
-    setPasswordError(null);
-    setRegisterPhase('password');
-    setWebauthnError(null);
-    setPasskeyNameInput('');
-    setActiveCredentialId(null);
-    setDeleteProcessing(false);
-    setShowRegisterPassword(false);
-    setShowDeletePassword(false);
-  };
 
   const closePasskeyDialog = () => {
     const mode = passkeyDialogMode;
